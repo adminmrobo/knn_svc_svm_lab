@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "knn_svc_svm_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实战练习场 — 在你的工作地点转动旋钮 · 按距离分类的大赛</title><meta name="description" content="在虚拟工作地点直接操作 LDA、KNN、线性 SVM、RBF 核 SVM 的模拟器。每个地点 3 个任务，自动判定。"><meta name="author" content="Ahn Sangsun">
+<meta property="og:title" content="实战练习场 — 在你的工作地点转动旋钮"><meta property="og:description" content="在虚拟工作地点直接操作 LDA、KNN、线性 SVM、RBF 核 SVM 的模拟器。每个地点 3 个任务，自动判定。"><meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/knn_svc_svm_lab/assets/img/og_practice.webp?v=ef3e925a"><meta property="og:url" content="https://adminmrobo.github.io/knn_svc_svm_lab/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="实战练习场 — 在你的工作地点转动旋钮"><meta name="citation_author" content="Ahn Sangsun"><meta name="citation_publication_date" content="2026/11/26">
+<link rel="stylesheet" href="../assets/engine.css?v=2"><link rel="stylesheet" href="practice.css?v=2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "실전 연습장 — 네 사업장에서 손잡이 돌려 보기", "description": "LDA·KNN·선형 SVM·RBF 커널 SVM을 가상 사업장에서 직접 조작하는 시뮬레이터. 사업장마다 미션 3개, 자동 판정.", "inLanguage": "ko", "educationalLevel": "입문", "creator": {"@type": "Person", "name": "안상선", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html", "affiliation": "(주)M-Robo 대표"}, "isPartOf": "거리로 가르는 분류 대회", "url": "https://adminmrobo.github.io/knn_svc_svm_lab/practice/index.html"}</script><link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body><nav class="topnav" aria-label="系列目录"><div class="wrap"><b>按距离分类的大赛</b><a href="../index.html" class="">目录</a><a href="../part1_lda.html" class="">1 找旗子（LDA）</a><a href="../part2_knn.html" class="">2 邻居投票（KNN）</a><a href="../part3_svm.html" class="">3 宽走廊（SVM·SVC）</a><a href="../part4_kernel.html" class="">4 舞台提起（核）</a><a href="../practice/index.html" class="on">实战练习场</a></div></nav><figure class="cover"><picture><source type="image/webp" srcset="../assets/img/cover_practice.webp?v=ed4432d0"><img src="../assets/img/cover_practice.png?v=c16fafd0" alt="可以看到运动场的控制室。墙上的四块屏幕分别显示旗子、星星与圆圈、黄色走廊和被提起的舞台。Haru 转动旋钮，博士、西娅、茉雅、算盘宝、果蝇与轮廓朋友们在一旁观看。" width="1920" height="1080"></picture></figure><header class="hero"><div class="wrap"><div class="kicker">按距离分类的大赛 · 最后一章</div><h1>实战练习场</h1><p class="sub">在虚拟工作地点直接转动第 1 至第 4 部分学到的旋钮。数字都是教学示例，与真实的学校和学生无关。此处的 <b>验证学生</b> 是调节旋钮时使用的“未见过的学生”。在网址末尾加上 #flag、#knn、#corridor、#stage 即可直接打开对应地点。</p>
+<div style="margin-top:18px"><div class="dialog"><div class="say doc"><img class="px " data-spr="doc:smile" alt="" aria-hidden="true" width="64" height="64"><div><span class="who">博士</span>每个地点有三个任务：① 找到最好的旋钮设置 ② 亲自看看陷阱 ③ 改变条件后结论是否仍然成立。判定只看验证学生的得分。</div></div></div></div></div></header>
+<main class="wrap stack" style="padding-bottom:40px"><div class="tabs" role="tablist" aria-label="选择工作地点"><button data-t="flag">① 旗子总部（LDA）</button><button data-t="knn">② 社团分配办公室（KNN）</button><button data-t="corridor">③ 走廊施工现场（SVM·SVC）</button><button data-t="stage">④ 舞台灯光室（核）</button></div>
+<section class="scene" id="sc-flag"><div class="stack" style="gap:22px">
+<div class="situ"><b>情况</b> — 需要确定两个社团的新生分配标准（阴影方向）。请选出能正确判断下学期 200 名新生（验证数据）的方向。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><label>两群的细长程度 ρ = <span id="flag-v1"></span><input type="range" id="flag-s1" min="0" max="0.95" step="0.05" value="0.85"></label></div><div class="dec"><div class="lbl">🔵 我的决定</div><label>阴影方向 = <span id="flag-v2"></span><input type="range" id="flag-s2" min="-90" max="90" step="1" value="0"></label></div></div>
+<div class="stat four" id="flag-score"></div>
+<div class="row"><div class="plot" id="flag-p"></div><div class="plot" id="flag-c"></div></div>
+<div class="dialog" id="flag-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮即开始判定）</span><ol id="flag-ms"></ol></div>
+<div class="review"><b>回看学过的地方</b> — <a href="../part1_lda.html#ch4">第 4 章 围墙阴影</a> · <a href="../part1_lda.html#ch5">第 5 章 Fisher 标准</a></div></div></section><section class="scene" id="sc-knn"><div class="stack" style="gap:22px">
+<div class="situ"><b>情况</b> — 根据写有运动时间（分钟）与阅读时间（小时）的申请表分配社团。请决定参考几名前辈的记录（k），以及是否统一单位。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><label>记录的混杂程度 = <span id="knn-v1"></span><input type="range" id="knn-s1" min="0.6" max="1.6" step="0.1" value="1"></label></div><div class="dec"><div class="lbl">🔵 我的决定</div><label>邻居数 k = <span id="knn-v2"></span><input type="range" id="knn-s2" min="1" max="31" step="2" value="1"></label><button type="button" id="knn-b">统一单位：关</button></div></div>
+<div class="stat four" id="knn-score"></div>
+<div class="row"><div class="plot" id="knn-p"></div><div class="plot" id="knn-c"></div></div>
+<div class="dialog" id="knn-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮即开始判定）</span><ol id="knn-ms"></ol></div>
+<div class="review"><b>回看学过的地方</b> — <a href="../part2_knn.html#ch7">第 7 章 选择 k</a> · <a href="../part2_knn.html#ch8">第 8 章 统一单位</a></div></div></section><section class="scene" id="sc-corridor"><div class="stack" style="gap:22px">
+<div class="situ"><b>情况</b> — 要在两个社团之间修建一条走廊。记录异常的学生可能位于边界附近。请决定严格度 C。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><button type="button" id="cor-b" class="on">异常学生：有</button><label>异常学生的位置（横纵之和）= <span id="cor-v1"></span><input type="range" id="cor-s1" min="4.6" max="6.4" step="0.2" value="5.4"></label></div><div class="dec"><div class="lbl">🔵 我的决定</div><label>严格度 C（0.01~1000，10 档）= <span id="cor-v2"></span><input type="range" id="cor-s2" min="0" max="9" step="1" value="9"></label></div></div>
+<div class="stat four" id="cor-score"></div>
+<div class="row"><div class="plot" id="cor-p"></div><div class="plot" id="cor-c"></div></div>
+<div class="dialog" id="cor-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮即开始判定）</span><ol id="cor-ms"></ol></div>
+<div class="review"><b>回看学过的地方</b> — <a href="../part3_svm.html#ch10">第 10 章 最宽的走廊</a> · <a href="../part3_svm.html#ch12">第 12 章 C 与 SVC</a></div></div></section><section class="scene" id="sc-stage"><div class="stack" style="gap:22px">
+<div class="situ"><b>情况</b> — 用 RBF 灯光（核 SVM）区分中央舞台上的合唱部和环形跑道上的田径部。边界越模糊，越难。请决定篝火宽度 γ 与严格度 C。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><label>舞台边界的模糊程度 = <span id="stg-v1"></span><input type="range" id="stg-s1" min="0.6" max="2" step="0.2" value="1"></label></div><div class="dec"><div class="lbl">🔵 我的决定</div><label>γ（0.03~30，7 档）= <span id="stg-v2"></span><input type="range" id="stg-s2" min="0" max="6" step="1" value="3"></label><label>C（0.1~100，4 档）= <span id="stg-v3"></span><input type="range" id="stg-s3" min="0" max="3" step="1" value="1"></label></div></div>
+<div class="stat four" id="stg-score"></div>
+<div class="row"><div class="plot" id="stg-p"></div><div class="plot" id="stg-c"></div></div>
+<div class="dialog" id="stg-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮即开始判定）</span><ol id="stg-ms"></ol></div>
+<div class="review"><b>回看学过的地方</b> — <a href="../part4_kernel.html#ch16">第 16 章 核 = 相似度得分</a> · <a href="../part4_kernel.html#ch17">第 17 章 C 与 γ</a></div></div></section>
+<div class="limit"><b>结尾问题</b> — 在你所有的四个地点中，“训练得分最高的旋钮”与“验证得分最高的旋钮”是否不同？当数据的形状（细长程度、混杂、异常学生、模糊程度）改变时，最好的方法与旋钮也会改变。因此在实际工作中，总是用单独留出的数据来确认。<br><span class="note">模型的局限：所有数据都是为简化而设计的两个特征、两个社团的示例。数字仅供教学，不作为实际业务、投资或诊断判断的依据。</span></div></main><footer><div class="wrap stack" style="gap:16px"><div class="nextprev"><a href="../part4_kernel.html">← 第 4 部分 舞台提起</a><a href="../index.html">回到目录 →</a></div>
+<p>作者 · 安相善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo 公司 CEO</p>
+<p class="note">所有数字均由本页面生成的教学示例数据计算。角色与图画是用代码绘制的像素艺术。</p></div></footer>
+<script src="../assets/sprites.zh.js"></script><script src="../assets/ml.zh.js"></script><script src="../assets/data.js"></script><script src="../assets/engine.zh.js"></script><script src="practice.zh.js"></script></body></html>
